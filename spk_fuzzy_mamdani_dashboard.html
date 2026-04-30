@@ -1,0 +1,900 @@
+<style>
+  :root {
+    /* Font */
+    --font-sans:
+      -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial,
+      sans-serif;
+
+    /* Warna Teks */
+    --color-text-primary: #111827;
+    --color-text-secondary: #4b5563;
+    --color-text-tertiary: #9ca3af;
+
+    /* Warna Background */
+    --color-background-primary: #ffffff;
+    --color-background-secondary: #f3f4f6;
+    --color-background-tertiary: #e5e7eb;
+
+    /* Warna Garis (Border) */
+    --color-border-secondary: #d1d5db;
+    --color-border-tertiary: #e5e7eb;
+
+    /* Ukuran Sudut (Radius) */
+    --border-radius-md: 6px;
+    --border-radius-lg: 12px;
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-text-primary);
+  }
+  .wrap {
+    padding: 1.25rem 0;
+    max-width: 900px;
+  }
+  h2 {
+    font-size: 18px;
+    font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .sub {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    margin-bottom: 1.5rem;
+  }
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 1.25rem;
+  }
+  .grid3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 1.25rem;
+  }
+  .card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 1rem 1.25rem;
+  }
+  .card-title {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--color-text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 8px;
+  }
+  label {
+    font-size: 13px;
+    color: var(--color-text-secondary);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .input-row {
+    margin-bottom: 12px;
+  }
+  .slider-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .slider-row input[type="range"] {
+    flex: 1;
+  }
+  .val-badge {
+    font-size: 14px;
+    font-weight: 500;
+    min-width: 40px;
+    text-align: right;
+  }
+  .btn-hitung {
+    width: 100%;
+    padding: 10px;
+    background: var(--color-background-secondary);
+    border: 0.5px solid var(--color-border-secondary);
+    border-radius: var(--border-radius-md);
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+  .btn-hitung:hover {
+    background: var(--color-background-tertiary);
+  }
+  .metric {
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-md);
+    padding: 12px 14px;
+  }
+  .metric-label {
+    font-size: 12px;
+    color: var(--color-text-secondary);
+    margin-bottom: 4px;
+  }
+  .metric-val {
+    font-size: 22px;
+    font-weight: 500;
+  }
+  .step-head {
+    font-size: 13px;
+    font-weight: 500;
+    margin-bottom: 10px;
+    color: var(--color-text-secondary);
+  }
+  .mu-bar-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    font-size: 12px;
+  }
+  .mu-bar-label {
+    width: 90px;
+    color: var(--color-text-secondary);
+  }
+  .mu-bar-track {
+    flex: 1;
+    height: 8px;
+    background: var(--color-background-tertiary);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .mu-bar-fill {
+    height: 100%;
+    border-radius: 4px;
+    transition: width 0.4s;
+  }
+  .mu-val {
+    width: 42px;
+    text-align: right;
+    font-weight: 500;
+  }
+  .rule-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+    font-size: 12px;
+  }
+  .rule-tag {
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 500;
+  }
+  .tag-d {
+    background: #fcebeb;
+    color: #a32d2d;
+  }
+  .tag-p {
+    background: #faeeda;
+    color: #854f0b;
+  }
+  .tag-r {
+    background: #eaf3de;
+    color: #3b6d11;
+  }
+  .alpha-pill {
+    font-size: 11px;
+    margin-left: auto;
+    color: var(--color-text-tertiary);
+  }
+  .status-box {
+    border-radius: var(--border-radius-lg);
+    padding: 1rem 1.25rem;
+    margin-top: 1.25rem;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .status-circle {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 500;
+    flex-shrink: 0;
+  }
+  .status-info h3 {
+    font-size: 18px;
+    font-weight: 500;
+  }
+  .status-info p {
+    font-size: 13px;
+    margin-top: 3px;
+  }
+  .hidden {
+    display: none;
+  }
+  canvas {
+    display: block;
+    width: 100%;
+  }
+  .section-gap {
+    margin-top: 1.25rem;
+  }
+  .divider {
+    border: none;
+    border-top: 0.5px solid var(--color-border-tertiary);
+    margin: 1.25rem 0;
+  }
+</style>
+
+<div class="wrap">
+  <h2>SPK Menu Makan Bergizi</h2>
+  <p class="sub">Evaluasi kelayakan menu menggunakan Fuzzy Mamdani</p>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Input Data Menu</div>
+
+      <div class="input-row">
+        <label>Rata-rata skor hedonik (1 – 9)</label>
+        <div class="slider-row">
+          <input
+            type="range"
+            id="sl-hedonik"
+            min="1"
+            max="9"
+            step="0.1"
+            value="6.5"
+          />
+          <span class="val-badge" id="lb-hedonik">6.5</span>
+        </div>
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--color-text-tertiary);
+            margin-top: 2px;
+          "
+        >
+          <span>Sangat tidak suka</span><span>Sangat suka</span>
+        </div>
+      </div>
+
+      <div class="input-row">
+        <label>Kalori per porsi (kkal)</label>
+        <div class="slider-row">
+          <input
+            type="range"
+            id="sl-kalori"
+            min="50"
+            max="900"
+            step="5"
+            value="420"
+          />
+          <span class="val-badge" id="lb-kalori">420</span>
+        </div>
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--color-text-tertiary);
+            margin-top: 2px;
+          "
+        >
+          <span>50</span><span>AKG ±600</span><span>900</span>
+        </div>
+      </div>
+
+      <div class="input-row">
+        <label>Protein per porsi (gram)</label>
+        <div class="slider-row">
+          <input
+            type="range"
+            id="sl-protein"
+            min="0"
+            max="50"
+            step="0.5"
+            value="14"
+          />
+          <span class="val-badge" id="lb-protein">14.0</span>
+        </div>
+        <div
+          style="
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: var(--color-text-tertiary);
+            margin-top: 2px;
+          "
+        >
+          <span>0</span><span>AKG ±16 g</span><span>50</span>
+        </div>
+      </div>
+
+      <button class="btn-hitung" onclick="hitung()">Hitung Kelayakan ↗</button>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Skor Gizi Komposit</div>
+      <div class="grid2" style="margin-bottom: 10px">
+        <div class="metric">
+          <div class="metric-label">% AKG Kalori</div>
+          <div class="metric-val" id="m-akg-kal">70%</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">% AKG Protein</div>
+          <div class="metric-val" id="m-akg-pro">87.5%</div>
+        </div>
+      </div>
+      <div class="metric" style="margin-bottom: 10px">
+        <div class="metric-label">Skor Gizi Komposit (0 – 100)</div>
+        <div class="metric-val" id="m-skor-gizi">78.8</div>
+      </div>
+      <div style="margin-top: 8px">
+        <div
+          style="
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            margin-bottom: 4px;
+          "
+        >
+          Grafik keanggotaan gizi
+        </div>
+        <canvas id="cv-gizi" height="70"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card">
+      <div class="card-title">Fuzzifikasi Rasa</div>
+      <div class="step-head">Derajat keanggotaan skor hedonik</div>
+      <div class="mu-bar-row">
+        <span class="mu-bar-label">Kurang (≤4.5)</span>
+        <div class="mu-bar-track">
+          <div
+            class="mu-bar-fill"
+            id="bar-rk"
+            style="background: #e24b4a; width: 0%"
+          ></div>
+        </div>
+        <span class="mu-val" id="txt-rk">0.000</span>
+      </div>
+      <div class="mu-bar-row">
+        <span class="mu-bar-label">Sedang</span>
+        <div class="mu-bar-track">
+          <div
+            class="mu-bar-fill"
+            id="bar-rs"
+            style="background: #ef9f27; width: 0%"
+          ></div>
+        </div>
+        <span class="mu-val" id="txt-rs">0.000</span>
+      </div>
+      <div class="mu-bar-row">
+        <span class="mu-bar-label">Enak (≥6)</span>
+        <div class="mu-bar-track">
+          <div
+            class="mu-bar-fill"
+            id="bar-re"
+            style="background: #639922; width: 0%"
+          ></div>
+        </div>
+        <span class="mu-val" id="txt-re">0.000</span>
+      </div>
+      <canvas id="cv-rasa" height="80" style="margin-top: 10px"></canvas>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Fuzzifikasi Gizi</div>
+      <div class="step-head">Derajat keanggotaan skor gizi komposit</div>
+      <div class="mu-bar-row">
+        <span class="mu-bar-label">Rendah</span>
+        <div class="mu-bar-track">
+          <div
+            class="mu-bar-fill"
+            id="bar-gr"
+            style="background: #e24b4a; width: 0%"
+          ></div>
+        </div>
+        <span class="mu-val" id="txt-gr">0.000</span>
+      </div>
+      <div class="mu-bar-row">
+        <span class="mu-bar-label">Sedang</span>
+        <div class="mu-bar-track">
+          <div
+            class="mu-bar-fill"
+            id="bar-gs"
+            style="background: #ef9f27; width: 0%"
+          ></div>
+        </div>
+        <span class="mu-val" id="txt-gs">0.000</span>
+      </div>
+      <div class="mu-bar-row">
+        <span class="mu-bar-label">Tinggi</span>
+        <div class="mu-bar-track">
+          <div
+            class="mu-bar-fill"
+            id="bar-gt"
+            style="background: #639922; width: 0%"
+          ></div>
+        </div>
+        <span class="mu-val" id="txt-gt">0.000</span>
+      </div>
+      <div
+        style="
+          margin-top: 10px;
+          font-size: 12px;
+          color: var(--color-text-tertiary);
+        "
+      >
+        Lihat grafik di panel kanan atas
+      </div>
+    </div>
+  </div>
+
+  <div class="card section-gap">
+    <div class="card-title">
+      Inferensi — 9 Aturan IF-THEN (Operator AND = MIN)
+    </div>
+    <div
+      id="rules-container"
+      style="
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6px 16px;
+        margin-top: 4px;
+      "
+    ></div>
+  </div>
+
+  <div class="card section-gap">
+    <div class="card-title">Defuzzifikasi — Metode Centroid (CoA)</div>
+    <div
+      style="display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap"
+    >
+      <div style="flex: 1; min-width: 220px">
+        <div class="metric" style="margin-bottom: 8px">
+          <div class="metric-label">Nilai Kelayakan (crisp)</div>
+          <div class="metric-val" id="m-kelayakan">—</div>
+        </div>
+        <div style="font-size: 12px; color: var(--color-text-secondary)">
+          Alpha-cut per himpunan output:
+        </div>
+        <div class="mu-bar-row" style="margin-top: 6px">
+          <span class="mu-bar-label">Ditolak</span>
+          <div class="mu-bar-track">
+            <div
+              class="mu-bar-fill"
+              id="bar-od"
+              style="background: #e24b4a; width: 0%"
+            ></div>
+          </div>
+          <span class="mu-val" id="txt-od">0.000</span>
+        </div>
+        <div class="mu-bar-row">
+          <span class="mu-bar-label">Dipertimb.</span>
+          <div class="mu-bar-track">
+            <div
+              class="mu-bar-fill"
+              id="bar-op"
+              style="background: #ef9f27; width: 0%"
+            ></div>
+          </div>
+          <span class="mu-val" id="txt-op">0.000</span>
+        </div>
+        <div class="mu-bar-row">
+          <span class="mu-bar-label">Direkomen.</span>
+          <div class="mu-bar-track">
+            <div
+              class="mu-bar-fill"
+              id="bar-or"
+              style="background: #639922; width: 0%"
+            ></div>
+          </div>
+          <span class="mu-val" id="txt-or">0.000</span>
+        </div>
+      </div>
+      <div style="flex: 2; min-width: 260px">
+        <canvas id="cv-output" height="120"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div
+    id="status-box"
+    class="status-box"
+    style="background: var(--color-background-secondary)"
+  >
+    <div
+      class="status-circle"
+      style="background: var(--color-background-tertiary)"
+      id="s-circle"
+    >
+      ?
+    </div>
+    <div class="status-info">
+      <h3 id="s-title">Belum dihitung</h3>
+      <p id="s-desc" style="color: var(--color-text-secondary)">
+        Atur nilai input lalu tekan tombol Hitung Kelayakan.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+  const trapKiri = (x, a, b) => (x <= a ? 1 : x >= b ? 0 : (b - x) / (b - a));
+  const trapKanan = (x, a, b) => (x <= a ? 0 : x >= b ? 1 : (x - a) / (b - a));
+  const segitiga = (x, a, b, c) =>
+    x <= a || x >= c ? 0 : x < b ? (x - a) / (b - a) : (c - x) / (c - b);
+
+  function fRasa(h) {
+    return {
+      kurang: trapKiri(h, 2.5, 5.0),
+      sedang: segitiga(h, 2.0, 5.0, 8.0),
+      enak: trapKanan(h, 5.0, 7.5), 
+    };
+  }
+  function fGizi(g) {
+    return {
+      rendah: trapKiri(g, 30, 55),
+      sedang: segitiga(g, 30, 55, 80),
+      tinggi: trapKanan(g, 60, 80),
+    };
+  }
+  function outDitolak(z) {
+    return trapKiri(z, 0, 35);
+  }
+  function outDipertimbangkan(z) {
+    return segitiga(z, 25, 50, 75);
+  }
+  function outDirekomendasikan(z) {
+    return trapKanan(z, 60, 80);
+  }
+
+  const RULES = [
+    { r: "kurang", g: "rendah", o: "ditolak" },
+    { r: "kurang", g: "sedang", o: "ditolak" },
+    { r: "sedang", g: "rendah", o: "ditolak" },
+    { r: "kurang", g: "tinggi", o: "dipertimbangkan" },
+    { r: "sedang", g: "sedang", o: "dipertimbangkan" },
+    { r: "sedang", g: "tinggi", o: "dipertimbangkan" },
+    { r: "enak", g: "rendah", o: "dipertimbangkan" },
+    { r: "enak", g: "sedang", o: "direkomendasikan" },
+    { r: "enak", g: "tinggi", o: "direkomendasikan" },
+  ];
+
+  function hitung() {
+    const h = parseFloat(document.getElementById("sl-hedonik").value);
+    const kal = parseFloat(document.getElementById("sl-kalori").value);
+    const pro = parseFloat(document.getElementById("sl-protein").value);
+
+    const pKal = Math.min((kal / 600) * 100, 100);
+    const pPro = Math.min((pro / 16) * 100, 100);
+    const gizi = (pKal + pPro) / 2;
+
+    document.getElementById("m-akg-kal").textContent = pKal.toFixed(1) + "%";
+    document.getElementById("m-akg-pro").textContent = pPro.toFixed(1) + "%";
+    document.getElementById("m-skor-gizi").textContent = gizi.toFixed(2);
+
+    const muR = fRasa(h);
+    const muG = fGizi(gizi);
+
+    setBar("bar-rk", "txt-rk", muR.kurang, "#E24B4A");
+    setBar("bar-rs", "txt-rs", muR.sedang, "#EF9F27");
+    setBar("bar-re", "txt-re", muR.enak, "#639922");
+    setBar("bar-gr", "txt-gr", muG.rendah, "#E24B4A");
+    setBar("bar-gs", "txt-gs", muG.sedang, "#EF9F27");
+    setBar("bar-gt", "txt-gt", muG.tinggi, "#639922");
+
+    const alpha = { ditolak: 0, dipertimbangkan: 0, direkomendasikan: 0 };
+    const fired = RULES.map((rule, i) => {
+      const a = Math.min(muR[rule.r], muG[rule.g]);
+      alpha[rule.o] = Math.max(alpha[rule.o], a);
+      return { ...rule, alpha: a, idx: i + 1 };
+    });
+
+    renderRules(fired);
+    setBar("bar-od", "txt-od", alpha.ditolak, "#E24B4A");
+    setBar("bar-op", "txt-op", alpha.dipertimbangkan, "#EF9F27");
+    setBar("bar-or", "txt-or", alpha.direkomendasikan, "#639922");
+
+    let num = 0,
+      den = 0;
+    for (let z = 0; z <= 100; z += 0.1) {
+      const muD = Math.min(alpha.ditolak, outDitolak(z));
+      const muP = Math.min(alpha.dipertimbangkan, outDipertimbangkan(z));
+      const muRe = Math.min(alpha.direkomendasikan, outDirekomendasikan(z));
+      const agg = Math.max(muD, muP, muRe);
+      num += z * agg;
+      den += agg;
+    }
+    const crisp = den > 0 ? num / den : 0;
+    document.getElementById("m-kelayakan").textContent = crisp.toFixed(2) + "%";
+
+    const status =
+      crisp >= 60
+        ? "Direkomendasikan"
+        : crisp >= 40
+          ? "Dipertimbangkan"
+          : "Ditolak";
+    updateStatus(status, crisp);
+
+    drawRasa(h, muR);
+    drawGizi(gizi, muG);
+    drawOutput(alpha, crisp);
+  }
+
+  function setBar(barId, txtId, val, color) {
+    const bar = document.getElementById(barId);
+    bar.style.width = (val * 100).toFixed(1) + "%";
+    bar.style.background = color;
+    document.getElementById(txtId).textContent = val.toFixed(3);
+  }
+
+  function renderRules(fired) {
+    const map = {
+      ditolak: "Ditolak",
+      dipertimbangkan: "Dipertimb.",
+      direkomendasikan: "Direkomen.",
+    };
+    const cls = {
+      ditolak: "tag-d",
+      dipertimbangkan: "tag-p",
+      direkomendasikan: "tag-r",
+    };
+    const rl = {
+      kurang: "Kurang",
+      sedang: "Sedang",
+      enak: "Enak",
+      rendah: "Rendah",
+      tinggi: "Tinggi",
+    };
+    const c = document.getElementById("rules-container");
+    c.innerHTML = fired
+      .map(
+        (r) => `
+    <div class="rule-row">
+      <span style="color:var(--color-text-tertiary);font-size:11px;min-width:18px">R${r.idx}</span>
+      <span style="color:var(--color-text-secondary)">Rasa ${rl[r.r]} ∧ Gizi ${rl[r.g]}</span>
+      <span class="rule-tag ${cls[r.o]}">${map[r.o]}</span>
+      <span class="alpha-pill">α=${r.alpha.toFixed(3)}</span>
+    </div>`,
+      )
+      .join("");
+  }
+
+  function updateStatus(status, crisp) {
+    const box = document.getElementById("status-box");
+    const circle = document.getElementById("s-circle");
+    const title = document.getElementById("s-title");
+    const desc = document.getElementById("s-desc");
+    const cfg = {
+      Direkomendasikan: {
+        bg: "#EAF3DE",
+        tc: "#3B6D11",
+        emoji: "✓",
+        txt: "Gizinya bagus dan anak-anak menyukainya. Pertahankan menu ini dalam jadwal.",
+      },
+      Dipertimbangkan: {
+        bg: "#FAEEDA",
+        tc: "#854F0B",
+        emoji: "~",
+        txt: "Gizi cukup, namun perlu perbaikan cita rasa. Konsultasikan dengan koki.",
+      },
+      Ditolak: {
+        bg: "#FCEBEB",
+        tc: "#A32D2D",
+        emoji: "✕",
+        txt: "Menu ini berisiko tinggi menjadi sisa makanan. Ganti atau reformulasi resep.",
+      },
+    };
+    const c = cfg[status];
+    box.style.background = c.bg;
+    circle.style.background = c.bg;
+    circle.style.border = "2px solid " + c.tc;
+    circle.style.color = c.tc;
+    circle.textContent = c.emoji;
+    title.style.color = c.tc;
+    title.textContent = status + " — " + crisp.toFixed(1) + "%";
+    desc.style.color = c.tc;
+    desc.textContent = c.txt;
+  }
+
+  function getTheme() {
+    const s = getComputedStyle(document.documentElement);
+    return {
+      text: s.getPropertyValue("--color-text-primary").trim() || "#111",
+      muted: s.getPropertyValue("--color-text-secondary").trim() || "#666",
+      border:
+        s.getPropertyValue("--color-border-tertiary").trim() ||
+        "rgba(0,0,0,0.1)",
+      bg2:
+        s.getPropertyValue("--color-background-secondary").trim() || "#f5f5f5",
+    };
+  }
+
+  function drawMF(cvId, xMin, xMax, fns, marker, height) {
+    const cv = document.getElementById(cvId);
+    cv.height = height || 80;
+    const ctx = cv.getContext("2d");
+    const t = getTheme();
+    const W = cv.offsetWidth || 300;
+    const H = cv.height;
+    ctx.clearRect(0, 0, W, H);
+    const pad = 10;
+    const toX = (v) => pad + ((v - xMin) / (xMax - xMin)) * (W - pad * 2);
+    const colors = ["#E24B4A", "#EF9F27", "#639922"];
+    const step = (xMax - xMin) / 300;
+
+    fns.forEach((fn, i) => {
+      ctx.beginPath();
+      ctx.strokeStyle = colors[i];
+      ctx.lineWidth = 1.5;
+      let first = true;
+      for (let x = xMin; x <= xMax; x += step) {
+        const y = fn(x);
+        const px = toX(x);
+        const py = H - 4 - y * (H - 16);
+        if (first) {
+          ctx.moveTo(px, py);
+          first = false;
+        } else {
+          ctx.lineTo(px, py);
+        }
+      }
+      ctx.stroke();
+    });
+
+    if (marker !== null && marker !== undefined) {
+      const mx = toX(marker);
+      ctx.beginPath();
+      ctx.strokeStyle = t.text;
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.moveTo(mx, 4);
+      ctx.lineTo(mx, H - 4);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+
+    ctx.fillStyle = t.muted;
+    ctx.font = "10px sans-serif";
+    ctx.fillText(xMin, pad, H - 1);
+    ctx.textAlign = "right";
+    ctx.fillText(xMax, W - pad, H - 1);
+    ctx.textAlign = "left";
+  }
+
+  function drawRasa(h, muR) {
+    drawMF(
+      "cv-rasa",
+      1,
+      9,
+      [
+        (x) => trapKiri(x, 2.5, 5.0),
+        (x) => segitiga(x, 2.0, 5.0, 8.0),
+        (x) => trapKanan(x, 5.0, 7.5),
+      ],
+      h,
+      80,
+    );
+  }
+
+  function drawGizi(g, muG) {
+    drawMF(
+      "cv-gizi",
+      0,
+      100,
+      [
+        (x) => trapKiri(x, 30, 55),
+        (x) => segitiga(x, 30, 55, 80),
+        (x) => trapKanan(x, 60, 80),
+      ],
+      g,
+      70,
+    );
+  }
+
+  function drawOutput(alpha, crisp) {
+    const cv = document.getElementById("cv-output");
+    cv.height = 120;
+    const ctx = cv.getContext("2d");
+    const t = getTheme();
+    const W = cv.offsetWidth || 300;
+    const H = 120;
+    ctx.clearRect(0, 0, W, H);
+    const pad = 10;
+    const toX = (v) => pad + (v / 100) * (W - pad * 2);
+    const colors = ["#E24B4A", "#EF9F27", "#639922"];
+    const fns = [outDitolak, outDipertimbangkan, outDirekomendasikan];
+    const alphas = [
+      alpha.ditolak,
+      alpha.dipertimbangkan,
+      alpha.direkomendasikan,
+    ];
+
+    fns.forEach((fn, i) => {
+      const col = colors[i];
+      const a = alphas[i];
+      ctx.beginPath();
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 1;
+      ctx.globalAlpha = 0.4;
+      let first = true;
+      for (let z = 0; z <= 100; z += 0.5) {
+        const y = fn(z);
+        const px = toX(z),
+          py = H - 8 - y * (H - 20);
+        if (first) {
+          ctx.moveTo(px, py);
+          first = false;
+        } else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.fillStyle = col;
+      ctx.globalAlpha = 0.25;
+      ctx.moveTo(pad, H - 8);
+      for (let z = 0; z <= 100; z += 0.5) {
+        const y = Math.min(fn(z), a);
+        ctx.lineTo(toX(z), H - 8 - y * (H - 20));
+      }
+      ctx.lineTo(W - pad, H - 8);
+      ctx.closePath();
+      ctx.fill();
+      ctx.globalAlpha = 1;
+
+      ctx.beginPath();
+      ctx.strokeStyle = col;
+      ctx.lineWidth = 1.5;
+      let f2 = true;
+      for (let z = 0; z <= 100; z += 0.5) {
+        const y = Math.min(fn(z), a);
+        const px = toX(z),
+          py = H - 8 - y * (H - 20);
+        if (f2) {
+          ctx.moveTo(px, py);
+          f2 = false;
+        } else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+    });
+
+    const cx = toX(crisp);
+    ctx.beginPath();
+    ctx.strokeStyle = t.text;
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([4, 3]);
+    ctx.moveTo(cx, 4);
+    ctx.lineTo(cx, H - 8);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = t.text;
+    ctx.font = "11px sans-serif";
+    ctx.textAlign = "center";
+    ctx.fillText(crisp.toFixed(1), cx, H);
+  }
+
+  const sliders = [
+    ["sl-hedonik", "lb-hedonik", 1],
+    ["sl-kalori", "lb-kalori", 0],
+    ["sl-protein", "lb-protein", 1],
+  ];
+  sliders.forEach(([sid, lid, dec]) => {
+    const sl = document.getElementById(sid);
+    const lb = document.getElementById(lid);
+    sl.addEventListener("input", () => {
+      lb.textContent = parseFloat(sl.value).toFixed(dec);
+    });
+  });
+
+  hitung();
+</script>

@@ -1,0 +1,89 @@
+# ============================================================
+#  .htaccess — SPK Makan Bergizi
+#  Keamanan folder, akses file, dan konfigurasi Apache
+# ============================================================
+
+# ── Aktifkan mod_rewrite
+Options -Indexes
+DirectoryIndex index.php
+
+# ── Sembunyikan listing direktori
+Options -Indexes
+
+# ── Blokir akses langsung ke file sensitif
+<FilesMatch "^(config|FuzzyMamdani|HitungFuzzy|layout)\.php$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# ── Blokir akses ke file SQL & konfigurasi
+<FilesMatch "\.(sql|env|log|sh|py|md|json|lock|ini|htpasswd)$">
+    Order Allow,Deny
+    Deny from all
+</FilesMatch>
+
+# ── Blokir akses ke folder tersembunyi (.git, .svn, dll)
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Blokir akses ke dot-files/folders
+    RewriteRule (^|/)\. - [F,L]
+
+    # Redirect root ke index.php
+    RewriteBase /spk-makan-bergizi/
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^$ index.php [L,R=302]
+</IfModule>
+
+# ── Header keamanan HTTP
+<IfModule mod_headers.c>
+    # Cegah clickjacking
+    Header set X-Frame-Options "SAMEORIGIN"
+
+    # Cegah MIME sniffing
+    Header set X-Content-Type-Options "nosniff"
+
+    # XSS Protection
+    Header set X-XSS-Protection "1; mode=block"
+
+    # Sembunyikan versi PHP & Apache
+    Header unset X-Powered-By
+    Header always unset X-Powered-By
+</IfModule>
+
+# ── Sembunyikan versi PHP di header
+<IfModule mod_php.c>
+    php_flag expose_php Off
+</IfModule>
+
+# ── Konfigurasi upload & eksekusi
+<IfModule mod_php.c>
+    php_value upload_max_filesize    8M
+    php_value post_max_size          10M
+    php_value max_execution_time     60
+    php_value max_input_time         60
+    php_value memory_limit           256M
+    php_value session.cookie_httponly 1
+    php_value session.use_strict_mode 1
+    php_flag  session.cookie_secure   Off
+</IfModule>
+
+# ── Caching untuk aset statis (jika ada)
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css             "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType image/png            "access plus 1 month"
+    ExpiresByType image/jpeg           "access plus 1 month"
+    ExpiresByType image/gif            "access plus 1 month"
+    ExpiresByType image/webp           "access plus 1 month"
+</IfModule>
+
+# ── Karakter encoding default
+AddDefaultCharset UTF-8
+
+# ── Custom error pages (opsional, buat file ini jika diinginkan)
+# ErrorDocument 403 /spk-makan-bergizi/error403.php
+# ErrorDocument 404 /spk-makan-bergizi/error404.php
+# ErrorDocument 500 /spk-makan-bergizi/error500.php
